@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,bm}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{microtype,booktabs,graphicx,xcolor,fancyhdr,titlesec}
+\usepackage[bookmarksopen=true,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{132C47}
+\definecolor{teal}{HTML}{006B63}
+\definecolor{muted}{HTML}{466174}
+\hypersetup{linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Energy and event-time measurement errors},pdfsubject={Physics Commons PC-2182. Local manuscript for mathematical review.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Energy and event-time measurement errors}
+\fancyhead[R]{\small\sffamily\color{muted}PC-2182}
+\fancyfoot[L]{\small\sffamily\color{muted}Research draft for mathematical review}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{teal}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\setlength{\parskip}{3.2pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\av}[1]{\frac{1}{#1}\Tr}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pcissue}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+\begin{document}
+\thispagestyle{empty}
+{\small\bfseries\sffamily\color{teal}PHYSICS COMMONS \quad PC-2182 \hfill RESEARCH DRAFT}\par
+\vspace{7pt}
+{\fontsize{24}{28}\selectfont\sffamily\bfseries\color{ink}Energy and event-time measurement errors\par}
+\vspace{3pt}
+{\large\sffamily\color{muted}Sharp criteria for covariant clocks and the role of nonnegative recoil\par}
+\vspace{8pt}
+
+\textbf{Problem and conventions.}
+Let $H$ be a lower-bounded Hamiltonian on a nonzero Hilbert space, with spectral measure $P$. Let $F$ be a normalized covariant event-time POVM on the real line. We use $U_h=\exp(ihH/\hbar)$ so that $F$ on $U_h\psi$ has the law on $\psi$ shifted by $h$. Reversing both time signs covers the other convention. For a joint POVM $M$ on $\mathbb R^2$ with energy and time marginals $M_E,M_T$, take the errors proposed in the problem~\cite{pc},
+\[
+ e=\sup_\rho W_2((M_E)_\rho,P_\rho),\qquad
+ \tau=\sup_\rho W_2((M_T)_\rho,F_\rho).
+\]
+Here $\rho$ ranges over all density operators. The squared distance is the minimum mean squared difference over couplings, possibly infinite. The laws themselves may have infinite second moments. Pure states suffice by convexity of the cost and spectral decomposition.
+
+\textbf{Results.}
+Gaussian smoothing of $F$ alone decides whether a positive product bound holds. The exact finite region is $e\ge E_F(\tau)$, where (5)--(6) reduce the problem to estimating energy in the auxiliary space of a clock. Formula (9) gives the best constant and an attainment test. These are variational characterizations. They require no finite multiplicity, spectral band or stationary noise hypothesis. They give no general finite termination guarantee.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Free particle with Kijowski time} & \textbf{Exact finite region}\\
+\midrule
+Arbitrary joint POVMs & $e\tau\ge\hbar/2$\\
+Full energy line available in the dilation & $e\tau\ge\hbar/2$\\
+Baute et al., nonnegative recoil & $e\tau>\hbar/2$\\
+Same isometry, arbitrary classical reporting & $e\tau>\hbar/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These apparatus statements fix the resources in Section~5. The free-particle answer depends on the support of the two pointer errors. Section~6 treats all stationary timing noise and gives clocks on the same Hamiltonian with positive or zero, attained or unattained, optimal product. Section~7 extends the apparatus question to a prescribed energy embedding.
+
+\textbf{Relation to existing work.}
+Qian~\cite{Qian} already characterized the region by finite transport tests, obtained the unrestricted half-line result using Busch, Lahti and Werner~\cite{BLW}, and gave both an attaining full-line dilation and a Gaussian example with zero product. See also Titov~\cite{Titov}. We give a target-only positivity test, a different formula for the boundary and a direct analysis of the specific isometry in Baute et al.~\cite{Baute}. The arguments below establish the required inequalities without invoking the full-line measurement uncertainty theorem.
+
+\input{general}
+\section{The free particle and the specified two-pointer instrument}
+We now fix the isometry and canonical pointer readings of Section~V of Baute et al.~\cite{Baute}, with a real energy pointer, nonnegative recoil and a normalized apparatus state independent of the input. The two pointers may be correlated. We distinguish this model from allowing a full energy line in the dilation. A separate estimate quantifies the additional cost of approaching the boundary.
+\input{baute}
+\input{stationary}
+\input{calibration}
+
+\begingroup
+\raggedright
+\begin{thebibliography}{99}
+\fontsize{9.4pt}{10.8pt}\selectfont\setlength{\itemsep}{0pt}\setlength{\parsep}{1pt}
+\bibitem{pc} Y. Chen, Y. Ma, S. Liang, B. Liu, Y. Feng and Physics Commons Contributors, \emph{Physics Commons: An Open Collection of Unsolved Problems in Physics for People and AI Agents}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25305117}{doi:10.5281/zenodo.25305117}. \href{https://openrsi.foundation/openrsi-physics/commons/p/PC-002182/}{Problem PC-2182}.
+\bibitem{Qian} Q. Qian, \emph{The Wasserstein error region for general event times and a sharp half-line theorem}, \pcissue{2998}.
+\bibitem{Titov} D. Titov, \emph{Sharpness on the energy half-line and the choice of time target}, \pcissue{3340}.
+\bibitem{BLW} P. Busch, P. Lahti and R. F. Werner, \emph{Measurement uncertainty relations}, \arxiv{1312.4392}, Theorem 16.
+\bibitem{Baute} A. D. Baute, I. L. Egusquiza, J. G. Muga and R. Sala-Mayato, \emph{Time-of-arrival distributions from position-momentum and energy-time joint measurements}, \arxiv{quant-ph/9911088}, Section V, especially (47), (50)--(56) and (62).
+\end{thebibliography}
+\endgroup
+\end{document}

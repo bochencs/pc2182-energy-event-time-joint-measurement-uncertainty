@@ -1,0 +1,3 @@
+norm, mean a, E a^2, E t^2 / hbar^2, E r: 1 4/7 5/14 15 3/7
+agreement of source and reduced kernels, rational triples: 4301
+autocorrelation coefficients, ascending powers of abs(delta): 1 0 -15/2 10 0 -6 5/2

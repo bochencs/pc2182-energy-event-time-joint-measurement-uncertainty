@@ -1,0 +1,216 @@
+\section{Positive product criterion}
+
+Write $\gamma_s$ for the centered Gaussian of standard deviation $s$, and set
+\[
+ \omega_F(s)=\sup_\rho W_2(F_\rho,F_\rho*\gamma_s),\qquad
+ J_F(s)=\sup_\rho s^2 I(F_\rho*\gamma_s).
+\]
+Here $I(f^2dt)=4\|f'\|_2^2$ for a nonnegative $H^1$ square root and $I=\infty$ otherwise. Write $r=\inf_{s>0}\omega_F(s)/s$ and $j=\inf_{s>0}J_F(s)$. Both are between zero and one by additive Gaussian coupling and the score formula below. Let $c_F$ denote the infimum of $e\tau/\hbar$ over all joint measurements with finite errors. Then
+\[
+      \frac{r^2}{8}\le c_F\le\frac r2,\qquad
+      \boxed{\,c_F>0\quad\Longleftrightarrow\quad r>0
+                            \quad\Longleftrightarrow\quad j>0.\,}       \tag{1}
+\]
+Both infima in these positivity tests may be replaced by lower limits as $s\downarrow0$. Thus a uniform obstruction requires sufficiently sharp clock features at \emph{every} small scale, with the testing input allowed to depend on scale. No joint observable is quantified over in either test. Equivalently,
+\[
+ J_F(s)=\sup_{g\ {\rm bounded\ real\ Borel}}
+                 \sup\operatorname{spec}F\!\left(
+       x\longmapsto\mathbb E[2Zg(x+sZ)-g(x+sZ)^2]\right),
+               \quad Z\sim N(0,1).
+\]
+Indeed, if $X$ has any probability law $\nu$ independent of $Z$, differentiating the convolution density gives
+\[
+ J_\nu(s):=s^2 I(\nu*\gamma_s)=\mathbb E\big|\mathbb E[Z\mid X+sZ]\big|^2\le1 .
+\]
+Complete the square conditionally on the noisy time, then approximate the conditional expectation by bounded truncations. The spectral supremum optimizes freely over inputs.
+
+\subsection{Covariance reduction and a derivative bound}
+
+For any finite jointly feasible budgets there is a joint $M$ satisfying them which is covariant under time translations alone. Indeed, on the product of the one-point compactifications of both axes, the set of POVMs satisfying all transport constraints is compact and convex in the weak operator topology of continuous test integrals. To see compactness before imposing the constraints, take the product of the weak-operator compact balls indexed by test functions with the corresponding sup-norm radii. Positivity, linearity and preservation of the constant one are closed conditions. The scalar Riesz representation theorem and polarization recover a POVM. Use the extension of the squared cost by infinity if just one coordinate is infinite and zero if both are infinite. This is lower semicontinuous and the same is true of the optimal cost by compactness of couplings. The budgets exclude all mass at infinity since the targets are real laws on every state. Time translation of the reading and opposite conjugation of the input give commuting continuous affine self-maps of this compact set. Apply the Markov--Kakutani fixed-point theorem. Only time covariance of $F$ and time invariance of $P$ are used here.
+
+Let $N$ be the energy marginal of this joint. It commutes with each $U_h$ and therefore with the spectral measure of $H$. In a Naimark dilation of the joint write $V$ for the isometry and $X$ for the sharp energy coordinate of the readout. For any state vector $\psi$,
+\[
+             \|VU_h\psi-e^{ihX/\hbar}V\psi\|
+                          \le |h|e\|\psi\|/\hbar .                   \tag{2}
+\]
+For a unit vector spectrally supported in an interval of length $\delta$ centered at $u$, the transport bound gives $\|(X-u)V\psi\|\le e+\delta/2$ by the triangle inequality against the point $u$. Comparing both phases with $e^{ihu/\hbar}$ yields (2) with $e+\delta$. Partition the entire spectrum into such half-open intervals. The difference vectors for disjoint input pieces are orthogonal, since the mixed inner products contain only $U_h$ and $V^*e^{\pm ihX/\hbar}V=N(e^{\pm ihx/\hbar})$, which commute with all spectral projections. Sum the squared bounds and let $\delta$ vanish. This step works for inputs outside the domain of $H$.
+
+The time laws of the two vectors in (2) are a translate $q_h$ of the measured time law $q$ and $q$ itself. This uses covariance and commutation of the two sharp readouts on the dilation. Smoothing by any independent $\gamma_a$ gives
+\[
+ \big\|\sqrt{q_h*\gamma_a}-\sqrt{q*\gamma_a}\big\|_{L^2(dt)}
+                                      \le |h| e/\hbar .
+\]
+Indeed the square roots are the pointwise norms after applying the square root of the Gaussian readout effect density to the two vectors. Integrate the reverse triangle inequality squared, using normalization. Finite differences give $I(q*\gamma_a)\le4e^2/\hbar^2$. As $a\downarrow0$ the same bound holds for $q$ by lower semicontinuity. Indeed, on a bounded-information sequence the square roots have bounded $H^1$ norm. Along a subsequence achieving the lower limit, weak $H^1$ compactness and strong local $L^2$ compactness identify the limiting square root and bound its derivative. Convexity follows by taking the pointwise norm of the vector of weighted square roots and using the derivative inequality for norms. This reasoning includes countable mixtures and gives the bound uniformly over all states. The bound implies $e>0$ since a probability law with zero information cannot exist.
+
+\subsection{The heat flow and the two bounds}
+
+For any probability law $q$, let $p_a=q*\gamma_a$ for $a>0$, identified with its smooth positive density. Then
+\[
+       W_2(p_b,p_s)\le \int_b^s a\sqrt{I(p_a)}\,da
+                    \qquad (0<b<s).                                \tag{3}
+\]
+Indeed the cumulative distribution has derivative $a p_a'$ in $a$, by differentiating the Gaussian cumulative inside the integral. At each level $0<z<1$ the quantile therefore has derivative $-a(p_a'/p_a)$ evaluated at that quantile. Integrate the derivative and apply Minkowski in the uniform level $z$. The resulting coupling has finite squared difference by $a^2 I(p_a)\le1$. This argument does not take an $L^2$ norm of any single quantile. One may take $b=0$ by $W_2(q,p_b)\le b$.
+
+By (2) and (3), the measured $q$ satisfies $W_2(q,q*\gamma_s)\le s^2 e/\hbar$. Here information decreases on adding independent noise. For a finite-information law with root $f$, its density has weak derivative $2ff'$ with integrable absolute value, and its score is $2f'/f$ on $f>0$. The output score is its conditional expectation given the noisy output, by testing the derivative against smooth functions. Twice using the time budget and contraction under common Gaussian noise gives, for every feasible pair,
+\[
+                   \omega_F(s)\le 2\tau+s^2e/\hbar .                 \tag{4}
+\]
+Minimize the right side divided by $s$ to obtain the lower bound in (1). If $\tau=0$, use $s\downarrow0$.
+
+Conversely first measure energy with Gaussian Kraus density
+$G_x=\gamma_e(x-H)^{1/2}$, using the Gaussian density in functional calculus. Then measure $F$. The law of the first reading is the target energy law plus independent noise of deviation $e$. Forgetting that reading multiplies each energy coherence $(u,v)$ by $\exp[-(u-v)^2/(8e^2)]$, by integrating the two square-root densities. This is the same channel as averaging $U_h$ with $h\sim\gamma_{\hbar/(2e)}$. For a direct justification, the identity holds on rank-one inputs tested against rank-one effects by scalar spectral integration, and extends by trace norm and normality. Hence by covariance the time output is $F_\rho*\gamma_{\hbar/(2e)}$. Taking $e=\hbar/(2s)$ gives the upper bound in (1).
+
+\subsection{The Fisher equivalent and small scales}
+
+\textbf{Continuity bound.} For every fixed $s>0$ and any laws $\nu,\mu$ with finite mutual quadratic transport distance,
+\[
+         |J_\nu(s)-J_\mu(s)|
+                 \le C\min\{1,(W_2(\nu,\mu)/s)^{1/2}\}             \tag{4a}
+\]
+for a numerical constant $C$. To prove it put $Y=X+sZ$. The squared norm in the score formula equals
+$\sup_g\mathbb E[2Zg(Y)-g(Y)^2]$ over measurable real functions with finite second moment. Restricting to $|g|\le K$ loses at most $3/K^2$ since the maximizer has fourth moment at most $\mathbb E Z^4=3$ by Jensen and clipping loses its mean squared truncation error. For each bounded $g$ first integrate over $Z$. As a function of $X$, the linear term has Lipschitz constant at most $2K\mathbb E|Z^2-1|/s$ and the quadratic term at most $K^2\mathbb E|Z|/s$ by translation of the Gaussian kernels. Couple the two inputs, take the supremum with $K\ge1$, and use $K=(s/W_2)^{1/4}$ when $0<W_2\le s$. This proves (4a) with the zero and large-distance cases immediate.
+
+If $c_F=0$ choose feasible pairs with $e\tau/\hbar\to0$. At positive $\tau$ set $s=\sqrt{\hbar\tau/e}$. For every input the corresponding $q$ of Section~1.1 obeys $s^2 I(q*\gamma_s)\le4e\tau/\hbar$. The clipped-score continuity estimate (4a) bounds the difference from the target quantity by $C(\tau/s)^{1/2}$. Both bounds tend to zero uniformly. If any pair has $\tau=0$, let $s\downarrow0$ directly. Thus $j=0$.
+
+Conversely, at any $s>0$ and any $L\ge1$ use the additive coupling up to $s$ and (3) from $s$ to $Ls$. For $a\ge s$ information decreases under convolution, as follows by conditioning the earlier score on the later reading. Thus
+\[
+       \frac{\omega_F(Ls)}{Ls}
+                 \le \frac1L+\frac{L^2-1}{2L}\sqrt{J_F(s)} .
+\]
+Take the infimum over $s$ and then $L\to\infty$. This proves $j=0\Rightarrow r=0$.
+
+Finally each of $\omega_F(s)/s$ and $J_F(s)$ is bounded away from zero on any $s\ge s_0>0$. In a fixed target state the characteristic function of the time law $p$ satisfies $|\widehat p(\xi)|\ge1/2$ for all $|\xi|\le b/s_0$ with some $b>0$. Test at $\xi=b/s$. The Lipschitz bound on $e^{i\xi x}$ and the decay multiplier of the Gaussian give $\omega_F(s)/s\ge (1-e^{-b^2/2})/(2b)$. Integration by parts and Cauchy--Schwarz similarly give $J_F(s)\ge b^2e^{-b^2}/4$. This proves the stated small-scale interpretation.
+
+\section{The full error region from the complementary system}
+
+Given any candidate covariant clock $G$ on the same system, choose a minimal isometry $V$ into $L^2(\mathbb R,dt;\mathcal K)$ such that $V U_h\psi(t)=V\psi(t-h)$ and the time density of $G$ equals $\|V\psi(t)\|^2$. We give the construction and the required joint extension property in Section~2.1. Write $v_\psi(u)=(\mathcal F_+V\psi)(u)$ with Fourier exponent $+itu/\hbar$ and unitary normalization. The intertwining implies
+\[
+                   v_{P(B)\psi}(u)=1_B(u)v_\psi(u).
+\]
+In particular the energy density is $\|v_\psi(u)\|^2$. The auxiliary vector $v_\psi(u)$ at energy $u$ is the available signal for estimating energy while preserving $G$ exactly.
+
+Take any finite ensemble of unit vectors $\psi_i$ of bounded energy support with probabilities $w_i$. Form the three trace-class operators
+\[
+ S_n=\sum_i w_i\int u^n |v_{\psi_i}(u)\rangle\langle v_{\psi_i}(u)|\,du
+            \qquad(n=0,1,2).
+\]
+In a positive eigenbasis of $S_0$ on its support write $\lambda_k$ for the corresponding eigenvalues. Put
+\[
+ \mathcal E(G)^2=\sup_{\rm ensembles}
+       \left[\operatorname{Tr} S_2-
+         \sum_{k,l}\frac{2|(S_1)_{kl}|^2}{\lambda_k+\lambda_l}\right].
+                                                                    \tag{5}
+\]
+The supremum can be infinite. This is a formula in the clock alone. In particular exact measurement of $F$ with finite energy error is possible precisely if $\mathcal E(F)<\infty$.
+
+For a finite time budget $\tau$ define
+\[
+  E_F(\tau)=
+     \inf\big\{\mathcal E(G):G\ {\rm covariant},
+                 \ \sup_\rho W_2(G_\rho,F_\rho)\le\tau\big\}.          \tag{6}
+\]
+Then every finite pair occurs exactly when $e\ge E_F(\tau)$, and the infimum in (6) is achieved whenever finite. In particular $E_F(0)=\mathcal E(F)$, with no minimization over approximate clocks at the endpoint. The optimal product constant, including its attainment test, is given in §3. In applications to a fixed $F$, (5) can be used directly without choosing an energy readout or searching over all joint POVMs.
+
+\subsection{A direct construction of the representation and all joint extensions}
+
+Here are details to avoid imposing a tacit differentiability or multiplicity restriction on the given clock. On the dense invariant space $\mathcal D$ of vectors of bounded energy support, each complex scalar measure $\langle\psi,G(dt)\phi\rangle$ has a smooth density. Indeed its translates are smooth in total variation norm by covariance and differentiability of the unitary orbits on $\mathcal D$. The bilinear map from a vector pair to a measure has variation norm bounded by the product of their norms by Cauchy--Schwarz for POVMs. Consequently all distributional derivatives are finite measures. Equivalently the Fourier transform decays faster than any power by applying the measure bound after each differentiation. Fourier inversion gives the smooth density. The same estimates apply uniformly to every covariant submeasure $M(B,dt)\le G(dt)$ obtained by holding an energy reading set $B$ fixed in a time-covariant joint.
+
+Evaluate the continuous density of $G$ at zero to obtain a positive semidefinite form on $\mathcal D$. Quotient its null space and complete to get $\mathcal K$ with quotient map $W$. The densities then equal
+$\langle WU_{-t}\psi,WU_{-t}\phi\rangle$ by covariance. These vector functions are norm-continuous, since on each bounded spectral subspace evaluation is bounded by Fourier inversion with the preceding uniform estimates. Normalization gives the required isometry $V\psi(t)=WU_{-t}\psi$ by closure. This is minimal in the sense that the closed span of all $1_D V\psi$ for Borel time sets $D$ is the entire target space. To see this, on a compact time interval approximate any constant value $W\phi$ uniformly by using the continuous functions $V U_s\phi$ on sufficiently short subintervals around $s$, where they take precisely that value at $s$. Take finite partitions and use density of simple functions. No pointwise value of $V\psi$ is required for $\psi$ outside $\mathcal D$.
+
+Evaluate the density of $M(B,dt)$ at zero similarly. Domination gives a positive contraction $A(B)$ on $\mathcal K$. These contractions form a normalized POVM. Finite additivity follows by continuity of the scalar densities. For $B_n\downarrow\varnothing$ and $\psi\in\mathcal D$, the nonnegative scalar densities have integrals tending to zero and a common bound on their first derivatives by the Fourier estimates. Their values at zero must tend to zero. Density and boundedness give countable additivity. Covariance now yields
+\[
+         M(B,D)=V^*(1_D\otimes A(B))V                              \tag{7}
+\]
+on time and fiber coordinates. Conversely each fiber POVM $A$ gives such a covariant joint by compression. This establishes the representation without an assumption of a regular kernel at every energy.
+
+\subsection{Worst-input energy accuracy equals estimation risk}
+
+By (7) and Plancherel, the real pair law
+\[
+    d\pi_{\psi}(u,x)
+              =du\,\langle v_\psi(u), A(dx)v_\psi(u)\rangle
+\]
+couples the target energy and the reading. The worst-case squared transport error equals
+\[
+                  \sup_{\psi\in\mathcal D,\ \|\psi\|=1}
+                          \int (x-u)^2\,d\pi_\psi .                   \tag{8}
+\]
+One inequality follows by the coupling on $\mathcal D$, followed by density and lower semicontinuity. For the reverse, if the worst transport error is $e<\infty$, a unit vector supported on an interval of width $\delta$ has the reading within root mean square $e+\delta/2$ of the center. Hence its risk in (8) is at most $(e+\delta)^2$. Split any given input into spectral intervals of this width. The laws $\pi_\psi$ are sums of the corresponding subnormalized laws, by the disjoint supports in $u$. Sum and let $\delta\downarrow0$. This proof needs no optimality of the chosen coupling on any particular state.
+
+\subsection{Minimax and the evaluation for a fixed ensemble}
+
+Minimize (8) over POVMs on the one-point compactification of the energy line. For every input in (8) its risk is a lower semicontinuous affine function on this compact convex set, with value infinite for any positive mass at infinity on the input. To see this, truncate $(x-u)^2$ at a fixed level, giving a continuous function on the compact reading space times the bounded target interval, approximable by finite sums of separated functions. Trace-class integration then gives continuity for the truncation. Take the increasing limit. A finite common bound on all these risks excludes mass at infinity. Indeed $A(\{\infty\})^{1/2}v_\psi=0$ almost everywhere for each test, and by Fourier transformation and continuity this implies $A(\{\infty\})^{1/2}W\psi=0$ on the dense test image.
+
+The common minimax risk equals the supremum over finite ensembles of their minimum average risk. Here is a finite-intersection proof. A common budget which fails is excluded by finitely many of the closed constraints by compactness. On those tests clip all estimates into an interval $[-D,D]$ containing all their spectral supports, sending infinity to zero. This cannot increase any risk. For POVMs on this interval the finite vector of risks ranges over a compact convex set by continuity. Separation from the downward orthant with the proposed budget gives nonnegative weights, normalized to sum to one, whose least average risk exceeds that budget. The converse follows by averaging, and compactness gives a minimizing POVM whenever the common bound is finite.
+
+For a fixed ensemble, clipping as above permits first and second moment operators $B,C$ for $A$. Then $C\ge B^2$ by dilation, and the spectral measure of $B$ can replace $A$ without increasing risk. The minimized expression becomes
+\[
+         \operatorname{Tr}(S_2-2S_1 B+S_0 B^2), \qquad -D I\le B\le D I.
+\]
+There is a bounded self-adjoint solution of $S_0 B+B S_0=2S_1$ with this norm bound. On the support of $S_0$ take the weak integral
+\[
+                       B=2\int_0^\infty e^{-tS_0}S_1e^{-tS_0}\,dt
+\]
+and set it to zero on the kernel. Indeed $-D S_0\le S_1\le D S_0$, so the diagonal form integrals converge absolutely with bound $D\|\psi\|^2$ and polarization suffices. The matrix entries are $2(S_1)_{kl}/(\lambda_k+\lambda_l)$, and $S_1$ vanishes on the kernel. A self-adjoint perturbation $L$ adds $\operatorname{Tr}S_0 L^2$ to the risk. The improvement over the zero estimate is $\operatorname{Tr}S_0 B^2=\operatorname{Tr}S_1 B$. Expanding the former as nonnegative terms and symmetrizing gives exactly the sum in (5). This also establishes its convergence.
+
+By Section~1.1 any feasible pair has a covariant realization, and (7)--(8) and this minimax argument give (5)--(6). Conversely, if the infimum in (6) is finite, take a sequence of such joints. Compactness and lower semicontinuity as in Section~1.1 give an attaining joint and hence an attaining clock. The use of slack budgets does not change the exact error region. Translate each reported coordinate separately. For any real probability law, its distance from its translate is the absolute shift by monotone quantile coupling. This remains true for infinite individual second moments, by clipping both variables and passing to the limit. Thus each finite worst error is continuous in its shift and grows unboundedly. Both desired errors can be attained exactly.
+
+\section{Constant, attainment and the large-error endpoint}
+
+In terms of (5)--(6), put $g(\tau)=\tau E_F(\tau)/\hbar$ for $\tau>0$. Then
+\[
+  0<g(\tau)\le\tfrac12,\qquad
+  \lim_{\tau\to\infty}g(\tau)=\tfrac12,\qquad
+  c_F=\inf_{\tau>0}g(\tau).                                         \tag{9}
+\]
+A zero infimum is attained exactly when $\mathcal E(F)<\infty$. A positive infimum is attained exactly when some $\tau>0$ satisfies $g(\tau)\le\liminf_{t\downarrow0}g(t)$. If no such point exists, the optimization escapes solely through the small-time end.
+
+For the inequalities use the Gaussian joint of Section~1.2 with $s=\tau$ and nonvanishing of $e$ at finite budgets by (2) and compactness. For the large-time lower bound take any $\tau_n\to\infty$ and attaining covariant joints. On one fixed input rescale the target and measured time by $\tau_n^{-1}$. The rescaled target converges weakly to $\delta_0$, and each rescaled measured law has distance at most one from its rescaled target. They form a tight family by transport coupling. A weak limit has second moment at most one by lower semicontinuity, even if none of the measured laws has a finite individual second moment. Its Fisher information is at least one by integration by parts with a cutoff and Cauchy--Schwarz as follows. For a finite-information density and bounded Lipschitz test $b$, integration by parts and Cauchy--Schwarz give $|\mathbb E b'|\le\sqrt I\,\|b\|_2$ by cutoff. Apply this to the coordinate clipped to $[-R,R]$ and let $R$ grow. By Section~1.1 each rescaled reading has information at most $4g(\tau_n)^2$. Lower semicontinuity now proves (9), taking a subsequence realizing the lower limit. If the zero endpoint is feasible then $g(\tau)\le\tau\mathcal E(F)/\hbar\to0$. In every other case the product is minimized over positive budgets alone. The function $E_F$ is lower semicontinuous by compactness of the joint constraints. Thus any minimizing sequence staying in a compact subinterval of $(0,\infty)$ has an attaining subsequence. The endpoint assertions follow using (9). In particular if the infimum equals $1/2$ then every positive-budget boundary point attains it.
+
+If infinite errors are included, every pair with an infinite coordinate also occurs. Report a shifted sharp energy and a fixed time to obtain $(e,\infty)$ by covariance. Report a shifted exact clock and an independent energy law of infinite second moment to obtain $(\infty,\tau)$, using a bounded-energy test. Fixed time and the same independent energy report give $(\infty,\infty)$.
+
+\section{Rigidity of the maximal constant}
+
+At the opposite extreme from a vanishing product, a single exact target test suffices. Say that the clock admits separated packets if for every $\epsilon>0$, $L>0$ and $\delta>0$, some input puts probability at least $1-\epsilon$ on the $\delta$-neighborhood of a set of real points separated pairwise by at least $L$. The point set may depend on all three parameters and may be infinite. Then the following statements are equivalent.
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\item $c_F=1/2$.
+\item The whole positive-budget boundary is $E_F(\tau)=\hbar/(2\tau)$.
+\item For at least one $s>0$ one has $\omega_F(s)=s$.
+\item For at least one $s>0$ one has $J_F(s)=1$.
+\item The clock admits separated packets.
+\end{enumerate}
+
+Every single-scale equality in this list then holds at every positive scale. The equivalence does not require finite clock multiplicity or any spectral-band assumption. It tests when a Gaussian weak energy measurement followed by the prescribed clock is exactly optimal for the product and all positive time budgets.
+
+Indeed (9) and (1) imply that statement 1 gives both 2 and 3, and 2 gives 1. For 3 implying 4, (3) gives
+\[
+                 \omega_F(s)\le \int_0^s \sqrt{J_F(a)}\,da\le s .
+\]
+The integrand is measurable. Each fixed-state information is lower semicontinuous in $a$ by Section~1.1, and so is the supremum. Equality implies $J_F(a)=1$ for almost every $a$ in that interval.
+
+Suppose 4 holds at $s>0$. For a sequence of target laws $p_n$ choose real Borel functions $h_n$ with
+\[
+          \mathbb E|h_n(X_n+sZ)-Z|^2\longrightarrow0,
+              \qquad X_n\sim p_n,\quad Z\sim N(0,1)
+\]
+independent, by conditional expectation and the score formula. There exist numbers $\eta_n\downarrow0$ and Borel sets $B_n$ with $p_n(B_n)\to1$ on which the conditional expectation of this squared error given $X_n=x$ is at most $\eta_n$. For $x,x'\in B_n$ with $|x-x'|\le L$, compare the two conditional errors over the common segment $[x-s,x+s]$ of observation values. Both Gaussian densities there are bounded below by a positive constant depending only on $L,s$, while the two desired values $(y-x)/s$ and $(y-x')/s$ differ by a constant. The squared triangle inequality therefore gives
+\[
+        |x-x'|\le C(L,s)\sqrt{\eta_n}.
+\]
+For large $n$ this last bound is less than $\min(\delta,L/3)$. Thus the relation $|x-x'|\le L$ on $B_n$ is transitive and its equivalence classes have diameter at most $\delta$. Taking one representative from each class proves 5.
+
+Finally assume 5 and take a covariant joint within finite budgets by Section~1.1. Fix a large scale $R$ and choose a target input with probability at least $1-\epsilon$ in the $\delta$-neighborhood of centers separated by at least $5R$, where $0<\delta<R$. Define a real one-Lipschitz function $b$ equal to $x-x_i$ within distance $R$ of each center $x_i$, decreasing in absolute value with slope of magnitude one to zero over the next $R$ units, and zero outside. On this input let $X,Y$ have coupled target and measured time laws $p,q$ with $\mathbb E|Y-X|^2\le\tau^2$. Then
+\[
+       \|b(Y)\|_2\le\tau+\delta+R\sqrt\epsilon,\qquad
+       \mathbb E b'(Y)\ge 1-2\epsilon-\frac{2\tau^2}{(R-\delta)^2}.
+\]
+The first estimate follows from the Lipschitz bound at $X$. The second holds since the derivative is one whenever $X$ lies within $\delta$ of a center and $|Y-X|<R-\delta$, except on a null set because $q$ has a density. Integrating by parts against $q$ and using Section~1.1 gives
+\[
+           1-2\epsilon-\frac{2\tau^2}{(R-\delta)^2}
+                 \le (2e/\hbar)(\tau+\delta+R\sqrt\epsilon).
+\]
+The integration is valid for bounded Lipschitz tests by cutoff and the integrable derivative of a finite-information density. First let $\epsilon,\delta\downarrow0$ at fixed $R$, then $R\to\infty$. This proves $e\tau\ge\hbar/2$, establishing 1. It also rules out exact time at finite energy in this case.
+
+In particular when the maximal constant holds, each ratio $r_s=\omega_F(s)/s$ is one, and $J_F(s)=1$ at every scale. To see the latter directly, for a separated-packet law estimate $Z$ from $Y=X+sZ$ by subtracting the nearest center, dividing by $s$, and clipping the result at $\pm K$. Choose separation greater than $2(Ks+\delta)$. On the good input event and $|Z|\le K$, the squared error is at most $\delta^2/s^2$. On the complement use $2(K^2+Z^2)$ and independence. The error can be made arbitrarily small by first taking $K$ large and then taking $\delta,\epsilon$ small.
+

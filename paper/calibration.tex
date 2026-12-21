@@ -1,0 +1,45 @@
+\clearpage
+\section{Extension to a fixed embedding and arbitrary reporting}
+\subsection{A criterion using two classical kernels}
+Use (B3) with the energy embedding $\psi\mapsto v_\psi(u)$ of Section~2 for any clock, possibly different from $F$. Shift energy to a nonnegative scale. Fix a normalized pointer $\chi$ as in Section~5, on the wedge or full plane. Channels and purification are unobserved. The raw and energy-noise densities are
+\[
+ p_\psi(x,t)=\int db\left\|\mathcal F_{-,u}
+       [\chi(x-u,b)\otimes v_\psi(u)](t)\right\|^2,\qquad
+ m(a)=\int db\,\|\chi(a,b)\|^2 .
+\]
+Finite budgets under Borel postprocessing require probability kernels $A_x(dz)$ and $D_x(dh)$ on the real line, indexed only by the raw energy $x$, such that for every unit vector $\psi$,
+\begin{align}
+ \int du\,\|v_\psi(u)\|^2\int da\,m(a)
+       \int (z-u)^2 A_{u+a}(dz)&\le e^2,                         \tag{15}\\
+ W_2\left(\int dx\,dt\,p_\psi(x,t) D_x(\,\cdot-t), F_\psi\right)
+       &\le\tau .                                               \tag{16}
+\end{align}
+These conditions are also sufficient. One can use independently randomized reports $z$ and $t+h$ given the raw pair. The energy expression is the cost of its natural coupling and (16) is its time constraint. Each finite error can be increased independently by shifts.
+
+For necessity let $K_{x,t}$ be the original conditional joint law of reported energy and reported time minus $t$. Average over time shifts $s$ of the input uniformly on $[-L,L]$, undoing the shift on the reported time. The raw time translates by $s$. The target laws translate accordingly, so the averaged procedure still meets the budgets by convexity. In the resulting formula replace the average of $K_{x,t+s}$ by
+\[
+              K_{x,L}^0=(2L)^{-1}\int_{-L}^L K_{x,s}\,ds .
+\]
+For each input this changes the report law in total variation by at most $\int p_\psi(x,t)\min(1,|t|/L)\,dx\,dt$, tending to zero.
+
+Compactify each report coordinate by one point and call the product $S$. Pass to a weak-star subsequential limit of $K_{x,L}^0$ as norm-one functionals on the separable space $L^1(dx;C(S))$ of integrable continuous-function-valued tests. The limit is a probability kernel on $S$. Indeed, on a countable rational dense subspace of real continuous functions including the constant one, evaluate first against arbitrary $L^1(dx)$ multipliers. Scalar duality gives essentially bounded measurable representatives. Linearity, positivity, the sup-norm bounds and normalization hold simultaneously off one null set by countability. Extend by continuity there and apply Riesz representation. Continuous tests determine weak measurability and hence a Borel version.
+
+For any continuous test $g$ of the compactified reported pair, use the integrable function of $x$ whose value at $(z,h)$ is
+$\int p_\psi(x,t)g(z,t+h)\,dt$. Translations fix infinity. Dominated convergence gives continuity in $(z,h)$ almost everywhere in $x$, and the sup norm is bounded by the raw $x$ density. This proves weak convergence of reported laws for every input along the same subsequence. The budgets persist by lower semicontinuity as in Section~1.1. The set of $x$ where the limit kernel charges an infinite coordinate is therefore null for the raw energy law of every input. Redefine it there with finite outputs. Taking marginals gives $A_x,D_x$ and proves (16). The energy reading is obtained by adding the noise $m$ to the actual energy and applying $A_x$. The localization proof of (8), splitting $u$ into intervals of length $\delta$, shows that its worst squared transport error equals the supremum of the left side of (15). This proves necessity. One can also vary the pointer or embedding when permitted.
+
+\subsection{A covariant clock with infinite time error for the fixed apparatus}
+On $L^2(\mathbb R_+,du)$ use multiplication by energy, scalar compressed Fourier time $F_0$, and bands $B_j=[jw,(j+1)w)$ of width $w>0$, $j\ge0$. Write $P_j=P(B_j)$. Consider
+\[
+                  F(D)=\sum_{j\ge0}P_j F_0(D) P_j .
+\]
+This is normalized and covariant. Measuring the band, reporting its midpoint and then measuring $F_0$ attains $\tau=0$ at $e=w/2$. For the lower bound restrict to one band. By Section~2.1 its exact scalar clock has a one-dimensional auxiliary space, since evaluating its Fourier density at zero gives a rank-one form. After time covariantization the energy estimate is then independent of the state. Localize at the two ends of the band and apply the triangle inequality to obtain $e\ge w/2$.
+
+Now hold the embedding fixed at the original scalar channel $v_f(u)=f(u)$. Translate an input in energy to $f_h(u)=f(u-h)$ with $h>0$. Its raw density differs from the former one only by replacing $\chi(a,b)$ with $\chi(a-h,b)$ inside the amplitude, up to a phase disappearing on squaring. The total variation distance is therefore bounded uniformly in $f$ by
+$\|\chi(\cdot-h,\cdot)-\chi\|_2$, by Cauchy--Schwarz on the squared amplitudes and Plancherel. This tends to zero with $h$ and remains a bound after any classical reporting.
+
+For $0<d<w/4$ take a unit packet supported in $(w-3d/2,w-5d/4)$ and add its translate by $d$ with equal coefficients $1/\sqrt2$. Both packets lie in the first band. Translate this entire input by $h=d$ to put them in different bands. For the first state the target characteristic function at $d/\hbar$ equals $1/2$ by the overlap with a translate. For the second it vanishes because the target removes the cross term. A reported time law with worst error $\tau$ has its characteristic function within $d\tau/\hbar$ of the target on both inputs. Thus
+\[
+        \tfrac12 \le 2d\tau/\hbar+
+              2\|\chi(\cdot-d,\cdot)-\chi\|_2 .
+\]
+Letting $d\downarrow0$ rules out every finite time error. This includes the full-plane version with the same fixed canonical embedding. The example transfers to the free particle by direct sum over the two directions, restricting to one for the obstruction. An actual readout of the band is an additional resource in this example.

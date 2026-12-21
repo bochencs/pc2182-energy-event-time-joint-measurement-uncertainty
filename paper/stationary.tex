@@ -1,0 +1,130 @@
+\section{Stationary time noise and four kinds of optimal product}
+\subsection{Exact one-dimensional reduction}
+Let $F_0$ denote Kijowski's POVM, or more generally any covariant clock admitting input laws converging weakly to $\delta_0$. For any probability law $\nu$ define the target $F=F_0*\nu$. In this section $\mu$ and $\nu$ denote candidate and target timing noise. For every $\tau\ge0$,
+\[
+ \boxed{\displaystyle
+ E_F(\tau)=\frac{\hbar}{2}
+     \min_{\mu:\, W_2(\mu,\nu)\le\tau}\sqrt{I(\mu)}.}
+ \qquad
+ c_F=\frac12\inf_{\mu}W_2(\mu,\nu)\sqrt{I(\mu)}.                  \tag{10}
+\]
+In the infimum take laws with finite distance and information. In particular $E_F(0)$ is finite exactly when the target noise has a nonnegative $H^1$ square root.
+
+For necessity take a covariant joint at finite budgets by Section~1.1. Along the localizing sequence its target laws converge weakly to $\nu$. Its measured time laws are tight by coupling to these targets with cost at most $\tau^2$. A subsequential weak limit $\mu$ satisfies $W_2(\mu,\nu)\le\tau$ and $I(\mu)\le4e^2/\hbar^2$ by the derivative bound and lower semicontinuity. The feasible ball in (10) is itself weakly compact by the same tightness argument.
+
+For sufficiency write $\mu=f^2dt$ with $f\in H^1$ nonnegative. Use the full-line version of (B3) with product pointer $\chi(a,b)=g(a)h(b)$, where $\mathcal F_+g=f$ and $\|h\|_2=1$. For a general $F_0$ use the Fourier-channel representation of Section~2.1, replacing the sum of the two squared amplitudes by the squared auxiliary norm. The identical Plancherel calculation gives the time law $(F_0)_\rho*\mu$ and energy noise $|g|^2da$ of second moment $\hbar^2\|f'\|_2^2$. Couple the two timing noises and use the same ideal time in both reports. This proves sufficiency and (10), including the endpoint, by the shift argument of Section~2.3.
+
+This reduction also gives $J_F(s)=J_\nu(s)$ at every scale, by contraction under convolution and the same localizing sequence with lower semicontinuity. Consequently (1) can be applied to the scalar noise directly.
+\subsection{Examples and small-time asymptotics}
+If $\nu$ has a density, approximate its square root in $L^2$ by normalized smooth compactly supported real functions. Their squared densities converge in total variation and have finite information. The proof of (4a) with bounded tests also gives a uniform-in-$s$ continuity modulus under total variation, by directly bounding the change of the clipped objective by $2(2K\mathbb E|Z|+K^2)\,\mathrm{TV}$. Hence $J_\nu(s)\to0$. A uniform distribution on a nondegenerate bounded interval has a square root with jumps, so its zero infimum cannot be attained. For a Gaussian target of deviation $\sigma>0$, $\operatorname{sd}(\mu)\le \sigma+\tau$ for all feasible $\mu$. The ordinary Fisher bound $\operatorname{sd}(\mu)\sqrt{I(\mu)}\ge1$ follows by integrating by parts against the centered coordinate, with cutoff and Cauchy--Schwarz. A Gaussian of the same mean and deviation $\sigma+\tau$ realizes equality in both inequalities at once, giving $E_F(\tau)=\hbar/[2(\sigma+\tau)]$. The zero product is attained at exact time.
+
+If $\nu$ has an atom of mass $p$ at $x_0$, in the variational formula of Section~1 use $g(y)=z1_{\{|z|\le K\}}$ with $z=(y-x_0)/s$. For fixed $K$, conditional on $X\ne x_0$ the test tends pointwise to zero, while on the atom the objective has mean $\mathbb E[Z^2 1_{\{|Z|\le K\}}]$. Dominated convergence then $K\to\infty$ give $\liminf J_\nu\ge p$. Therefore $c_F>0$. Except for a point mass, $J_\nu(s)<1$ for every $s>0$. Indeed the posterior of $X$ given $Y=y$ is equivalent to its prior by the strictly positive Gaussian likelihood, so $Z$ is not determined by $Y$. Thus $c_F<1/2$ except for a point-mass timing noise.
+
+Let $\nu$ have atomic mass $p$ in total and the remaining mass absolutely continuous. Then
+\[
+                   \lim_{\tau\downarrow0}\tau E_F(\tau)/\hbar=p/2.   \tag{11}
+\]
+For the lower bound, first suppose finitely many chosen atoms of total mass $p'$ have no other mass in small surrounding neighborhoods. Use a Lipschitz test $b$ equal to $x-x_i$ near each selected point $x_i$, tapered to zero in those neighborhoods, of Lipschitz constant at most one. Then $\int b'\,d\mu\to p'$ as $W_2(\mu,\nu)\to0$ and $\int b^2d\mu\le W_2(\mu,\nu)^2$ since $b=0$ on the support. Integration by parts gives the desired bound in this case.
+
+For arbitrary atoms choose any finite subcollection, a constant $K>1$ and the same test around each but with radius $2K\tau$, slope one inside radius $K\tau$ and slope minus one up to radius $2K\tau$. These intervals are disjoint for small enough $\tau$. Use an optimal coupling $(X,Y)$ of $\nu,\mu$. The contribution of $X$ equal to a selected atom gives $\mathbb E[b'(Y)1_{\{X\ {\rm selected}\}}]\ge p'-2/K^2$. On $X$ not one of these atoms the probability that $Y$ enters the intervals tends to zero. For example first take fixed neighborhoods around the selected atoms and then shrink them after using $Y-X\to0$ in probability. The test has magnitude at most $K\tau$ on that last event. On the selected part it has magnitude at most $|Y-X|$. Thus $\int b^2d\mu\le\tau^2+o_K(\tau^2)$ and integration by parts gives $\liminf\tau\sqrt{I(\mu)}\ge p'-2/K^2$. Take $K\to\infty$ and exhaust the atoms. This direction does not require absolute continuity of the non-atomic part.
+
+For the upper bound take $0<p<1$. Smooth the normalized atomic law by a Gaussian of deviation $\tau\sqrt{(1-\eta)/p}$ and the normalized absolutely continuous part by a Gaussian of deviation $\tau\sqrt{\eta/(1-p)}$, for any fixed $0<\eta<1$. Mixing in the original proportions costs at most $\tau^2$ in squared distance. By convexity of information and the density argument above the limsup of $\tau^2 I$ is at most $p^2/(1-\eta)$. Let $\eta$ vanish. The cases $p=0,1$ use just the corresponding whole-law smoothing. This proves (11).
+
+For every purely atomic timing noise with at least two atoms the positive constant is attained. Indeed (11) gives limiting product $1/2$ at the small end, and (9) gives limit $1/2$ as $\tau\to\infty$. Using $\mu=\nu*\gamma_s$ in (10) gives a value at most $\sqrt{J_\nu(s)}/2<1/2$. On a compact interval of positive $\tau$, lower semicontinuity and attainment in (10) give the minimum.
+
+\subsection{A positive infimum that no joint attains}
+Consider the explicit clock $\nu=p\delta_0+(1-p)\,{\rm Unif}[30,31]$, with $p=1/100$ and times in fixed units. We prove that
+\[
+                     c_F=p/2=1/200
+\]
+and no finite pair attains it. By (11) it suffices to prove $r\sqrt{I(\mu)}>p$ whenever $r=W_2(\mu,\nu)<\infty$ and $I(\mu)<\infty$. The value $r=0$ is impossible due to the atom. If $r\ge1/10$, use
+$r\sqrt{I(\mu)}\ge r/(r+\operatorname{sd}(\nu))>p$ since $\operatorname{sd}(\nu)<4$.
+
+For $0<r<1/10$ take the Lipschitz function $b(x)$ equal to $x$ for $|x|\le10$, decreasing in absolute value linearly to zero at $|x|=20$ and zero beyond. Also take $h(x)$ equal to $x-30.5$ on $|x-30.5|\le2$, tapered to zero with slope minus one on the next two units and zero beyond. The supports are disjoint. Since $b$ is one-Lipschitz and zero on the clock support, $\int b^2d\mu\le r^2$. The second test has $\int h^2d\mu\le4$. By a coupling from the clock, displacements below ten preserve the intended derivatives of $b$, namely one from the atom and zero from the interval. Similarly displacements below one preserve those of $h$ in reverse. Both derivatives have magnitude at most one. Consequently
+\[
+             \int b'd\mu\ge p-2r^2/100,\qquad
+             \int h'd\mu\ge1-p-2r^2>1/2 .
+\]
+The two functions are orthogonal in $L^2(\mu)$, so the squared projections of the location score on them sum to at most $I(\mu)$. Their numerators are the squared derivative expectations by integration by parts. Thus
+\[
+ r^2 I(\mu)\ \ge\ (p-2r^2/100)^2+r^2/16 > p^2 .
+\]
+This proves the strict claim at every finite pair. It shows why closedness of the finite error region alone does not settle whether the best product is achieved.
+
+\subsection{Additional constraint for the original apparatus}
+Take $F_0$ to be Kijowski's clock. At every $\tau>0$ the infimum for the nonnegative-recoil instrument, with arbitrary classical processing, still equals (10). It attains this energy at the prescribed time budget exactly when the minimizing density in (10) has a nonnegative square root with compactly supported Fourier transform. The following argument includes laws without a second moment. For exact time see Section~6.5.
+
+\textbf{Approximation.}
+For any nonnegative normalized root $f\in H^1$, choose real Schwartz functions $\varphi_j$ on the line, localized near the integers, satisfying
+$\sum_{j\in\mathbb Z}|\varphi_j(t)|^2=1$ with locally finite overlap, obtained by translating one smooth compactly supported bump and dividing by the square root of the positive periodic sum of its translated squares. Set $f_j(t)=f(t)\varphi_j(t/L)$. Then
+\[
+ \sum_j |f_j|^2=f^2,\qquad
+ \sum_j\|f_j'\|_2^2\le\|f'\|_2^2+C/L^2 .
+\]
+The cross derivatives cancel by differentiating the partition identity. Each nonzero normalized packet $f_j/\|f_j\|$ has finite time second moment. Approximate it in $H^1$ and in $L^2(t^2dt)$ simultaneously by normalized packets with smooth compactly supported energy transform. Indeed on the energy side one needs the derivative and the coordinate times the function in $L^2$, where smooth compactly supported functions are dense by truncation and mollification. These approximations imply $W_2$ convergence of the squared moduli by weak convergence and convergence of second moments.
+
+For each packet choose its approximation with $W_2$ error at most $\eta$ and squared derivative norm at most that of the normalized packet plus $\eta$. Every approximating packet is physically realizable by choosing a product amplitude in the two energy errors with the second factor supported strictly below the first factor's compact support, as in Section~5.4. Mix the countably many pointer states with weights $\|f_j\|^2$. The time noise of this mixture differs from $f^2dt$ by at most $\eta$ and the weighted sum of squared derivative norms exceeds $\|f'\|^2$ by at most $\eta+C/L^2$. There is no bound on the required recoil in this approximation.
+
+For a positive budget $\tau$, first obtain arbitrarily small strict slack by mixing the optimal law with an arbitrarily small fraction of a finite-information law strictly inside the ball, for instance $\nu*\gamma_{\tau/2}$. Convexity of $W_2^2$ and of information justify this step. Now approximate as above. This proves the infimum assertion.
+
+\textbf{Strict positivity and uniqueness.} For $\tau>0$ an optimizer $\mu=f^2dt$ minimizes
+\[
+                   I(\mu)+\lambda W_2^2(\mu,\nu)                     \tag{12}
+\]
+for some finite $\lambda>0$. Indeed the minimum information as a function of the squared radius is finite, convex and nonincreasing on the open positive half-line, by mixing. It is strictly positive at finite radii and tends to zero by Gaussian smoothing. Every supporting slope at a positive radius is strictly negative. This proves strict decrease, saturation of the radius and (12) via a supporting line, including the endpoint at zero by monotonicity and convexity.
+
+The continuous representative of $f$ is strictly positive on the entire line. Choose $g$ the positive square root of $\nu*\gamma_s$ at some fixed $s>0$. Mix $f^2$ with $g^2$ in proportions $1-t,t$. The exact convexity deficit for a quarter of the information is
+\[
+       t(1-t)\int
+             \frac{(g f'-f g')^2}{(1-t)f^2+tg^2}.
+\]
+Optimality in (12) bounds this deficit by a constant times $t$, by convexity of the squared transport cost. Divide by $t$ and use Fatou on $\{f>0\}$. On compact intervals $g$ is smooth and bounded below. Consequently $(\log f)'$ is square-integrable locally up to every finite endpoint of a positive component, from inside that component. It is impossible for $\log f$ to tend to minus infinity there by Cauchy--Schwarz. Since at least one component exists, it is the whole line. This argument also proves uniqueness of the optimal density. Two optimal strictly positive square roots must give equality in the displayed convexity formula for their mixture. Their logarithmic derivatives agree almost everywhere and normalization fixes the constant.
+
+\textbf{Necessity after calibration.} Let an optimal boundary be realized after a classical calibration at positive $\tau$. The displacement-averaging proof of Section~5.5 still applies because the target time smearing is translation covariant. Testing on the localizing packets and taking weak limits gives a raw energy noise with finite second moment, a raw time noise $\zeta$ and a displacement marginal $\xi$ such that
+\[
+ E_F(\tau)^2\ge\operatorname{Var}(\text{raw energy noise}),
+                 \qquad W_2(\zeta*\xi,\nu)\le\tau .
+\]
+Center the raw energy variable by a common shift of $a,b$, which preserves the wedge and $\zeta$. Write $V(t,b)$ for its positive-sign Fourier transform in $a$, including purification coordinates. Introduce a further spectator with measure $\xi(dz)$ and put $\widetilde V(t,b,z)=V(t-z,b)$. Its squared fiber norm is the density of $\zeta*\xi$. The derivative norm is unchanged by this translation mixture. Hence
+\[
+ E_F(\tau)^2
+ \ge\hbar^2\int\|\widetilde V'(t)\|^2dt
+ \ge\hbar^2\int|(\|\widetilde V(t)\|)'|^2dt
+ \ge E_F(\tau)^2 .
+\]
+All inequalities are equalities. By strict positivity above, $\|\widetilde V\|=f$ is everywhere positive. Equality of derivative norms forces $\widetilde V(t)=f(t)h$ for one fixed unit vector $h$ in the fiber space. Indeed $\widetilde V/f$ is locally $H^1$ and its derivative term has squared integral weighted by $f^2$ equal to zero in the product rule.
+
+On the energy side $\widetilde V$ has the same wedge support $a\ge b$, since each translation in time only multiplies by a phase. Its inverse transform is now a product $\widehat f(a)h(b,z)$ with the Fourier normalization of Section~2. For some finite $b_0$ the vector $h$ has positive weight on $b>b_0$. The wedge forces $\widehat f$ to vanish below $b_0$. Because $f$ is real, its Fourier transform also vanishes above $-b_0$. Thus it is compactly supported. Conversely any such optimizer gives an exact pointer by using a normalized second factor below this compact support. This proves the criterion.
+
+\textbf{Consequence for bounded noise.} If $\nu$ is supported on $[-M,M]$, the optimizer has a finite second moment. The one-dimensional increasing transport $T$ from $f^2dt$ to $\nu$ is bounded by $M$. Let
+\[
+                 V(x)=x^2-2\int_0^x T(u)\,du .
+\]
+We derive the Euler equation
+\[
+                     -4 f''+\lambda V f=c f                         \tag{13}
+\]
+in distributions for some real $c$. This derivation does not require smoothness of the target or differentiability of its quantile function.
+
+Take a real smooth compactly supported perturbation $\eta$ of the density with $\int\eta=0$. By positivity and continuity $f^2+t\eta$ is a probability density for small $|t|$. The derivative of the information is
+$4\int f'(\eta/f)'$. The derivative of squared transport cost is $\int V\eta$. To verify the latter, the increasing map $T$ is a subgradient of the convex primitive $\int_0^x T$. The associated quadratic-cost dual pair has first potential $V$ and is optimal by equality along the transport graph. It gives a lower bound for the perturbed cost increment. For the reverse bound use the first potential $V_t$ constructed in the same way at the perturbed source. Its map $T_t$ is the target quantile evaluated at the perturbed cumulative distribution. Since $f>0$, the unperturbed cumulative distribution is strictly increasing, so only a null set of $x$ maps to the countably many discontinuities of that quantile. Bounded convergence gives $V_t\to V$ on compact intervals. This proves the derivative for both signs. The potential integrals are finite by boundedness of $T$, finite second moments and the optimal graph identity.
+
+The resulting first-variation identity extends by continuity to compactly supported $H^1$ perturbations of zero integral, using the positive lower bound of $f$ on each compact set. Insert $\eta=f\psi$ and impose $\int f\psi=0$. Removing this one constraint gives (13). In particular $f$ is $C^2$, and $V(x)\ge x^2-2M|x|$. For all sufficiently large $|x|$ we have $f''\ge f$. A positive $H^1$ function tends to zero at both ends. Comparison on the two tails with a suitable multiple of $e^{-|x|}$ gives exponential decay. Indeed a positive interior maximum of the difference would contradict the differential inequality. The Fourier transform therefore extends holomorphically to a strip. It cannot vanish on an open real half-line unless $f$ vanishes identically. By the Fourier support condition this rules out boundary attainment by any positive-recoil pointer with any classical calibration.
+
+
+\subsection{Exact time and removal of calibration}
+There is a scalar decomposition test covering \emph{all} budgets for stationary noise on Kijowski time, including $\tau=0$. In fact arbitrary calibration adds no finite pairs when the pointer may be chosen freely. The positive-recoil instrument realizes $(e,\tau)$ if and only if there are countably many complex $p_j\in H^1(\mathbb R)$, each with its own finite lower bound on the support of the negative-sign transform $\mathcal F_-p_j$ in the energy variable, satisfying
+\[
+ \sum_j\|p_j\|_2^2=1,\qquad
+ \hbar^2\sum_j\|p_j'\|_2^2\le e^2,\qquad
+ W_2\left(\sum_j |p_j|^2dt,\nu\right)\le\tau .                    \tag{14}
+\]
+At $\tau=0$ the sum of squares must be the prescribed noise density. At $e=E_F(0)<\infty$ this further forces $(p_j(t))_j=f(t)h_I$ on each component $I$ of $\{f>0\}$, for a fixed unit vector $h_I$ on that component and $f^2dt=\nu$. In particular if $f$ is strictly positive, the compact Fourier support condition of Section~6.4 applies at the exact-time boundary too.
+
+Indeed, for arbitrary feasible finite budgets the same displacement averaging gives $\widetilde V$ as in Section~6.4 with norm squared density within $\tau$ of $\nu$ and squared derivative norm at most $e^2/\hbar^2$. Its energy transform is supported on $a\ge b$. Split the $b$ line into $[k,k+1)$, $k\in\mathbb Z$, and expand the corresponding fiber vectors in orthonormal bases on each piece. The nonzero coefficient functions are countable by strong measurability and square integrability. Each has transformed support above the corresponding $k$. Parseval gives (14). The statement about $h_I$ follows from equality in the derivative inequality on every positive component as before.
+
+Conversely choose unit vectors $h_j(b)$ on mutually disjoint bounded intervals, each below the corresponding lower support bound. The pure pointer
+\[
+                 \chi(a,b)=\sum_j(\mathcal F_-p_j)(a)h_j(b)
+\]
+is normalized and wedge supported. Orthogonality and (B3) give exactly the time noise in (14) and the asserted energy budget. Translate $a,b$ together to increase the root second moment of the energy noise to $e$ if needed. This leaves its time law unchanged. Multiplying by a linear phase in $a$ shifts the time law and can raise its worst error continuously to $\tau$. Thus even exact agreement with a nontrivial stationary target can be tested without optimizing over reporting kernels.

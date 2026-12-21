@@ -1,0 +1,154 @@
+\subsection{The free-particle pair and the support of the pointers}
+
+For a particle of mass $m$ write its momentum amplitude as $\psi(p)$ with norm in $L^2(dp)$. In the energy representation put
+\[
+ p_\alpha(u)=\alpha\sqrt{2mu},\qquad
+ f_\alpha(u)=\sqrt{\frac{m}{|p_\alpha(u)|}}\ \psi(p_\alpha(u)),
+ \qquad u>0,\qquad\alpha\in\{-1,1\}.
+\]
+This is a unitary to $L^2(\mathbb R_+,du;\mathbb C^2)$ by $|dp_\alpha/du|=m/|p_\alpha|$. Values at zero are immaterial. The energy law has density $\sum_\alpha|f_\alpha(u)|^2$. Extend each channel by zero to the whole line and set
+\[
+ \mathcal F_- f(t)=(2\pi\hbar)^{-1/2}
+                  \int_{\mathbb R} e^{-itu/\hbar} f(u)\,du .
+\]
+Kijowski's density is $\sum_\alpha|\mathcal F_- f_\alpha(t)|^2$, as follows by changing variables from the amplitudes on each momentum half-line with factor $\sqrt{|p|/m}$. This is the canonical two-channel half-line Fourier POVM, also (47) and (62) of Baute et al.~\cite{Baute}. No cross term between the signs of momentum is present. These formulas extend to all inputs by the $L^2$ Fourier transform and mixtures.
+
+Use $x$ for the final energy pointer, $t$ for the time reading and $v$ for the final particle energy. Before coupling let the real energy pointer be $q$ and let the momentum conjugate to the time pointer be $r\ge0$. By the isometry (51) of Baute et al.~\cite{Baute},
+\[
+                 (u,q,r)\longmapsto(v,x,r)
+                           =(u+r,\ q+u+r/2,\ r). \tag{B1}
+\]
+The map preserves Lebesgue measure and its image has $v\ge r$. The nonnegative spectrum of $r$ is imposed explicitly before (50) in that paper. In the apparatus alone introduce
+\[
+             a=q+r/2,\qquad b=q-r/2,\qquad r=a-b .
+\]
+The Jacobian has absolute value one. A normalized apparatus amplitude $A(q,r)$ is represented by the unit vector
+\[
+            \chi(a,b)=1_{\{a\ge b\}} A((a+b)/2,a-b)
+                       \quad\text{in }L^2(\mathbb R^2).              \tag{B2}
+\]
+The two variables $a,b$ are the retrodictive and predictive energy errors respectively, with the convention in (53). Their joint law is supported on the displayed wedge. Conversely every unit vector vanishing off this wedge is an allowed pointer state. For mixed apparatus states purify into a spectator Hilbert space and let $\chi$ be vector-valued. All formulas below use the norm and inner product in that space. No spectator pointer is read.
+
+\subsection{Marginals of the specified instrument}
+
+At fixed $v,x$ the amplitude before integrating out the particle, from (53), is
+\[
+ \frac{e^{itv/\hbar}}{\sqrt{2\pi\hbar}}\int_0^v
+                     e^{-itu/\hbar}\chi(x-u,x-v)f_\alpha(u)\,du.
+\]
+The upper limit can be replaced by infinity by (B2). Change variables from $v$ to $b=x-v$ in the integral of its squared norm. The range $b\le x$ can be extended to the real line as well, since $b\le x-u\le x$ on the support. Consequently the exact joint density is
+\[
+  \mathcal P(x,t)=\frac1{2\pi\hbar}\sum_\alpha\int_{\mathbb R}db\
+       \left\|\int_{\mathbb R}du\
+                  e^{-itu/\hbar}\chi(x-u,b)f_\alpha(u)\right\|^2 .     \tag{B3}
+\]
+There is no residual cutoff. One can first derive (B3) on smooth compactly supported states in the open wedge. More generally the input to the Fourier transform in $u$ is square-integrable jointly in $u,x,b$, with squared integral one after summing over $\alpha$. Translation, pointwise phases, changes of variables and Plancherel justify (B3) directly in $L^2$. Squaring and integrating out coordinates is continuous from the unit sphere in $L^2$ to densities in $L^1$.
+
+Define the pointer noise laws
+\[
+  \mu(da)=\int db\,\|\chi(a,b)\|^2\,da,\qquad
+  \nu(dt)=\int db\,\|(\mathcal F_+\chi(\cdot,b))(t)\|^2\,dt ,
+\]
+where $\mathcal F_+$ uses the positive Fourier sign. For any system state the energy reading has the ideal energy law convolved with $\mu$, by integration over $t$ in (B3). The time reading has the ideal Kijowski law convolved with $\nu$. Indeed, for each $t,b$ the inner integral is a convolution in $x$ of $e^{-it(\cdot)/\hbar} f_\alpha$ and $\chi(\cdot,b)$. Fourier transformation in $x$ with the positive sign and Plancherel gives exactly the convolution of the squared amplitudes with the indicated sign.
+
+This is also visible in the original (56). For its kernel arguments $a=x-u,\ a'=x-u'$ at $u,u'\ge0$, the integration variable $b=x-v$ satisfies $b\le x$, while the two step functions reduce the bound to $b\le\min(a,a')$. Both amplitudes in the integral already vanish jointly outside this last range. The entire kernel on the probed arguments is therefore the fixed partial trace $\int db\,\chi(a,b)\chi(a',b)^*$, with the spectator contracted. Possible extra dependence of a kernel evaluated elsewhere cannot cause any additional distortion of this marginal. This conclusion uses only (51)--(54) and the explicitly stated positive recoil. On this support the additional $x$-dependence suggested after (62) of Baute et al.~\cite{Baute} has no effect on the marginal.
+
+As a direct example take $g,h$ smooth normalized bumps supported on $(0,1)$ and $(-2,-1)$ in fixed energy units. The product $\chi(a,b)=g(a)h(b)$ satisfies the strict recoil constraint. Its time reading on every input is the ideal law smeared by $|\mathcal F_+ g|^2$. Formula (B3) shows why the same convolution property holds for correlated, non-product amplitudes as well.
+
+\subsection{Exact worst-input errors and unattainability}
+
+For convolution noise against a real observable admitting arbitrarily well-localized target laws, the worst-input quadratic transport error is the root second moment of the noise about zero, including the value infinity. Adding the noise independently gives the upper bound. For the converse use target laws tending weakly to a point and lower semicontinuity of transport cost under weak convergence. This argument works even if the approximating inputs have no finite second moment. The energy target allows smooth packets narrowed about any positive energy. The time target allows dilations $f_L(u)=L^{-1/2}f(u/L)$ in one channel with smooth support in $(1,2)$ for $f$. Its Fourier law tends weakly to the point zero. Thus
+\[
+         e^2:=\epsilon_E^2=\int a^2\|\chi\|^2,\qquad
+         \tau^2:=\epsilon_T^2=\hbar^2\int\|\partial_a\chi\|^2 .       \tag{B4}
+\]
+The integrals are over $da\,db$. Finite time error requires a weak derivative of the \emph{zero extension}. In particular a jump at $a=b$ cannot be ignored.
+
+For finite errors integration by parts and Cauchy--Schwarz yield $e\tau\ge\hbar/2$. More precisely, for $\gamma=1/(2e^2)$,
+\[
+        \|(\partial_a+\gamma a)\chi\|^2
+                   =\tau^2/\hbar^2-1/(4e^2).
+\]
+The identity holds on the stated form domain by smooth approximation. Equality would force $\chi(a,b)=\exp[-a^2/(4e^2)]h(b)$ as an equality on the full real $a$ line for almost every $b$. Such a nonzero vector cannot have support (B2). This proves strictness for any normalized pointer state, including mixed states.
+
+Without the recoil restriction, (B3) is a normalized joint measurement for any $L^2$ unit vector $\chi$. In particular the product of a centered Gaussian of energy spread $e$ and any normalized $h$ gives equality. Such an enlarged apparatus can be realized by zero extension into a full energy line and the corresponding full-line shifts, with unrestricted $r$. It is distinct from the half-line isometry of that paper. The lower bound for unrestricted joints follows here from Section~4 because the dilations above give the single center zero.
+
+\subsection{Every strict pair and the cost of approaching equality}
+
+Fix energy units so the desired $e$ is one for the moment. Let $g(a)=(2\pi)^{-1/4}\exp(-a^2/4)$, and for $L\ge3$ set
+\[
+        g_L=\frac{g(a)c_L(a)}{\|g c_L\|_2},
+ \qquad c_L(a)=\min(1,\max(0,1+a+L)).
+\]
+Take a normalized $h_L$ supported on $[-L-2,-L-1]$ and use the product $g_L h_L$. It satisfies the wedge condition. Write $e_L=\|a g_L\|$ and $\rho_L=2e_L\|g_L'\|$. Then $e_L\to1$ and
+\[
+   0<\rho_L-1\le
+      2\|(\partial_a+a/2)g_L\|^2
+      \le 4\Pr(Z\le -L),\qquad Z\sim N(0,1).                         \tag{B5}
+\]
+Indeed $2e_L\|g_L'\|\le 2\|g_L'\|^2+e_L^2/2$, the residual is $g c_L'/\|g c_L\|$, and $\|g c_L\|^2\ge1/2$, with $c_L'$ supported on $[-L-1,-L]$. Dilating both $a,b$ by $e/e_L$ preserves the wedge and $\rho_L$ and sets the required energy error. For any strict target product choose $L$ making the time error smaller than required. Multiply by a linear phase in $a$. Since the original first factor is real this increases $\tau^2$ by any prescribed nonnegative amount independently of $e$ and of the recoil. This proves the entire strict-region claim.
+
+\textbf{Additional recoil estimate.} To quantify the necessary recoil, let $R=\mathbb E(a-b)$, $\rho=2e\tau/\hbar$ and $s=e/\sqrt\rho$. The expectation is over the apparatus state. With $\Phi_{\rm G}$ the standard normal distribution function,
+\[
+                  \rho-1\ \ge\
+                      2\Phi_{\rm G}\big(-(1+R/e)\sqrt\rho\big).       \tag{B6}
+\]
+It suffices to consider finite $R$. Indeed on the full $a$ line the oscillator
+$-2s^2\partial_a^2+a^2/(2s^2)$ has ground energy one, gap two and normalized ground state $g_s$ whose squared modulus is Gaussian of variance $s^2$. Its form expectation on $\chi$ is $\rho$. For almost every $b$ the squared ground projection of the fiber is at most
+$(1-\Phi_{\rm G}(b/s))\int\|\chi(a,b)\|^2da$ by Cauchy--Schwarz and (B2). It follows that
+$\rho-1\ge 2\mathbb E\Phi_{\rm G}(b/s)$.
+Replace $b$ by $-\max(0,-b)$ to lower this bound, then use convexity on the negative half-line and $\mathbb E\max(0,-b)\le R+\mathbb E|a|\le R+e$. This proves (B6).
+
+Let $R_*(\epsilon,e)$ denote the infimum of the mean recoil at fixed energy error $e$ with $\rho\le1+\epsilon$. Equations (B5) and (B6) imply the sharp leading cost
+\[
+       \lim_{\epsilon\downarrow0}
+         \frac{R_*(\epsilon,e)}{e\sqrt{2\log(1/\epsilon)}}=1 .         \tag{B7}
+\]
+For the lower bound invert the Gaussian tail in (B6). For the upper bound take $L=1+\sqrt{2\log(4/\epsilon)}$ in (B5) and use $R\le(e/e_L)(e_L+L+2)$. In particular a fixed mean recoil cannot achieve the unrestricted boundary at fixed positive energy error. This statement allows unbounded support and arbitrary initial correlations of the two pointers.
+
+\subsection{Arbitrary classical calibrations after the two pointer readings}
+
+The obstruction survives \emph{every} classical postprocessing, including joint processing of the two readings, context-independent randomized reporting, clipping negative energies or adding noise. The following proof also describes the exact best calibration for each fixed pointer state.
+
+\textbf{Calibration theorem.} Keep the original isometric apparatus and its two readings. Permit any Borel probability kernel from the pair of raw readings into a new pair on $\mathbb R^2$, independent of the unknown input. For this fixed apparatus the coordinatewise minimum errors are exactly the two standard deviations of $\mu,\nu$ of Section~5.2. If either law has no finite second moment then there is no calibrated pair of finite errors. If both are finite, subtracting their means attains the two minima simultaneously.
+
+Here and below, when a second moment is infinite, the finite-pair exclusion does not require assigning a finite first moment. The argument works one marginal at a time. We present it for a pair. Consider (B3) as a full-line observable by allowing input amplitudes on all energies. It is covariant under independent translations of energy and time, implemented by shifting $f(u)$ and modulating its phase. On the half-line its restriction is exactly the raw observable. For a fixed normalized smooth compactly energy-supported full-line test input $f$, in one momentum channel, write $p_f(z)$ for its raw density at $z=(x,t)$ and $P_f^E,P_f^T$ for its target marginals. If the input is Weyl translated by $w$ with sufficiently positive energy component, it lies in the physical half-line, the raw density translates by $w$ and both targets translate accordingly. The necessary energy shift depends only on the lower endpoint of the test support.
+
+Given a reporting kernel, let $K_z$ be the conditional law of the \emph{displacement} from raw $z$ to reported values. Take the boxes
+$B_n=[n,2n]\times[-n,n]$ in fixed units. Average over Weyl shifts $w$ uniform on $B_n$, subtracting $w$ from the reported outcomes. For any fixed test, all large $n$ give physical inputs. The resulting reading law is
+\[
+       \int p_f(z)\,dz\int\left(\frac{1}{|B_n|}
+                        \int_{B_n} K_{z+w}(dd)\,dw\right)\delta_{z+d}.
+\]
+Its two marginal errors against the original targets are bounded by the calibrated worst-input budgets by convexity of squared transport cost in the reading law. Replacing the displacement average here by
+$\eta_n=|B_n|^{-1}\int_{B_n}K_w\,dw$ changes the reading law by total variation tending to zero. For each fixed $z$ the discrepancy is bounded by the relative volume of $(B_n+z)\triangle B_n$ and then integrate against $p_f$ by dominated convergence. This estimate uses no continuity or uniform moment assumption on the kernel.
+
+For finite budgets the averaged readings are tight on a fixed test input by transport couplings and tightness of its targets. Thus $p_f*\eta_n$ is tight too. Since $p_f$ is a fixed probability law, tightness of a sum and one summand implies tightness of the displacement. Take a single subsequence $\eta_n\Rightarrow\eta$. The same subsequence works for each fixed compactly supported test by the preceding estimate and lower semicontinuity of transport cost. Therefore the full-line raw measurement with an independent random displacement $\eta$ meets the calibrated budgets on all these tests. If a single marginal was controlled, use just that marginal displacement throughout.
+
+Use the narrowing and dilating packets of Section~5.3. The budgets must dominate the root second moments of $\mu*\eta_E$ and $\nu*\eta_T$. If one of these convolutions has finite second moment, each summand does as well by conditioning on the other independent summand. The second moment of the sum is at least the variance of the first. This proves necessity. Conversely subtracting the two finite means from the raw readings attains these standard deviations by (B4) and additive coupling. Other larger finite pairs follow by further shifts.
+
+To apply Sections~5.3--5.4 after optimal calibration, translate $a,b$ by the same constant to center $a$, then apply a linear phase in $a$ to center time. Both changes preserve the wedge and recoil law. The resulting raw errors are the two standard deviations just obtained. In particular the strict product and the entire strict region survive arbitrary classical calibration. The leading recoil cost (B7) survives as well. Indeed at prescribed calibrated errors $e,\tau$ let $e_0,\tau_0$ be the standard deviations. Then
+$1<2e_0\tau_0/\hbar\le2e\tau/\hbar\le1+\epsilon$ implies
+$e/(1+\epsilon)<e_0\le e$. Apply (B6) to the centered pair, and use the same construction (B5) for sufficiency. No classical readout can turn this fixed positive-recoil isometry into an exact minimizing apparatus.
+
+\subsection{A correlated pointer with exact integrals}
+
+For a finite-error check in fixed energy units take
+\[
+ \chi(a,b)=\sqrt{180}\,(a-b)(1-a)\,1_{\{0<b<a<1\}} .
+\]
+It is normalized and has a square-integrable weak derivative in $a$. It has no product factorization in $a,b$. The energy law has density $60a^3(1-a)^2$ on the unit interval, mean $4/7$ and second moment $5/14$. The mean recoil is $3/7$. The kernel in (B3) on the open unit square is
+\[
+  180(1-a)(1-a')
+    \left[aa'm-\tfrac12(a+a')m^2+m^3/3\right],
+          \qquad m=\min(a,a'),
+\]
+and zero outside. Direct integration in Baute et al.~\cite{Baute} form (54) runs from $v=\max(u,u')$ to $x$ when $a=x-u,a'=x-u'$ are in this square and gives the same expression.
+
+For an energy separation of absolute size $d$ the characteristic function of the time noise at frequency $d/\hbar$ is
+\[
+ (1-d)^6+6d(1-d)^5+\tfrac{15}{2}d^2(1-d)^4
+                   \quad (0\le d\le1)
+\]
+and zero beyond one. This follows by integrating $180y(y+d)z(z+d)$ over $y,z\ge0$ with $y+z\le 1-d$, using $y=a-b,\ z=1-a-d$. Its curvature at zero gives $\tau^2=15\hbar^2$, in agreement with the weak derivative formula. The companion script \texttt{check\_pointer.py} reproduces these identities with rational simplex integrals and compares the two kernels on 4,301 rational triples, including vanishing cases.
+
